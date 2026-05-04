@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Transcriber UI</title>
+    <meta name="description" content="A simple and beautiful frontend for the Hugging Face Audio Transcriber API.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1>Audio Transcriber</h1>
+            <p>Fast and local transcription service supporting English and Hindi powered by Hugging Face.</p>
+        </header>
+
+        <section class="card upload-section">
+            <form id="transcribe-form">
+                
+                <!-- File Upload Dropzone -->
+                <div class="form-group">
+                    <label>Audio File</label>
+                    <div class="dropzone" id="dropzone">
+                        <input type="file" id="audio-file" name="file" accept="audio/*,video/*" required hidden>
+                        <div class="dropzone-content">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p class="dropzone-text">Click to browse or drag <strong>audio or video</strong> here</p>
+                            <p class="file-hint">Audio will be extracted from video files automatically</p>
+                            <p class="file-name" id="file-name"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language Selection -->
+                <div class="form-group">
+                    <label for="language">Language (Optional)</label>
+                    <div class="select-wrapper">
+                        <select id="language" name="language">
+                            <option value="">Auto-detect</option>
+                            <option value="en">English (en)</option>
+                            <option value="hi">Hindi (hi)</option>
+                        </select>
+                        <svg class="select-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <span class="btn-text">Transcribe Audio</span>
+                    <span class="loader" id="loader"></span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Processing Card -->
+        <section class="card processing-card" id="processing-card" hidden>
+            <div class="waveform">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="processing-label" id="processing-label">Transcribing your file…</p>
+            <p class="processing-sub">This may take a moment depending on file length.</p>
+        </section>
+
+        <section class="card result-section" id="result-section" hidden>
+            <div class="result-header">
+                <h2>Transcription Result</h2>
+                <button class="copy-btn" id="copy-btn" title="Copy to clipboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="result-content" id="result-content">
+                <!-- Transcription text will appear here -->
+            </div>
+        </section>
+        
+        <div class="error-toast" id="error-toast"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
